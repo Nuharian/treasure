@@ -1,6 +1,6 @@
 {
-  "versionCode": 2,
-  "versionName": "1.0",
-  "notes": "Treasure 1.0 \u2014 a little New Year visual novel. Tap through what he has to say, and stay for the part where he turns the camera around.",
+  "versionCode": 3,
+  "versionName": "1.1",
+  "notes": "Treasure 1.1 \u2014 the real story. Panels now break on a blank line, text reveals word by word with punctuation for pacing, the chibi reacts with his whole body, and he has a flower for you at the end.",
   "apkUrl": "https://treasure-updates.vercel.app/treasure.apk"
 }

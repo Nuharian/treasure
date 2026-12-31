@@ -13,8 +13,8 @@ android {
         targetSdk = 35
         // Bump both on every build you publish: the in-app updater compares
         // versionCode with the one in the update manifest.
-        versionCode = 2
-        versionName = "1.0"
+        versionCode = 3
+        versionName = "1.1"
     }
 
     buildTypes {

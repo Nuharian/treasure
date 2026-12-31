@@ -19,19 +19,28 @@ app/src/main/assets/story.txt
 It is plain text. No JSON, no quotes, no commas, no escaping. Edit it,
 rebuild, done.
 
-A line is one of four things:
+**A blank line ends a panel.** Lines written together appear together, and
+the next group is the next tap. Changing mood also starts a new panel,
+because one panel can only wear one face.
 
 ```
-# a note — never shown
 happy: Oh, you're here!        a mood, then what he says
-And you came back.             no mood: keeps the last one
+And you came back.             joins the panel above it
+
+joy: A brand new panel.        a mood change starts one too
+
 * the room goes very quiet     a * line is narration, not speech
+# a note                       never shown
 ```
+
+Text is revealed a word at a time, the way a handheld RPG does it, with a
+longer beat after a full stop or a comma — so punctuation is also pacing.
+Tapping mid-reveal finishes the panel rather than skipping it.
 
 ### Moods
 
-`neutral` `happy` `joy` `sad` `cry` `surprised`
-`angry` `shy` `wink` `think` `sleepy` `proud`
+`neutral` `happy` `joy` `excited` `love` `sad` `cry`
+`surprised` `angry` `shy` `wink` `think` `sleepy` `proud`
 
 ### Tags
 
@@ -40,6 +49,8 @@ And you came back.             no mood: keeps the last one
 | `[name] Kai` | the little pink name tag on the dialogue box |
 | `[title] ...` | the big opening card |
 | `[subtitle] ...` | the small line under it |
+| `[pose] wave` | waving — his default |
+| `[pose] flower` | holding out a flower |
 | `[wait] 1200` | pause, in milliseconds |
 | `[mirror]` | the camera opens; lines after it play over it |
 | `[/mirror]` | the camera closes again |
@@ -55,18 +66,24 @@ Keep each line to roughly two sentences, so it fits the box.
 
 ## The chibi
 
-`app/src/main/assets/img/chibi.svg` — one vector file, about 19 KB, holding
-all twelve expressions. The body is drawn once; only the eyes, brows and
-mouth are swapped, so the character cannot drift between moods the way a
-generated sprite sheet would. Changing expression at runtime is one line:
+`app/src/main/assets/img/chibi.svg` — one vector file holding all fourteen
+expressions and both poses. The body is drawn once; only the eyes, brows,
+mouth and the marks around his head are swapped, so the character cannot
+drift between moods the way a generated sprite sheet would.
 
 ```js
-chibi.dataset.exp = 'joy';
+chibi.dataset.exp  = 'joy';      // the face
+chibi.dataset.pose = 'flower';   // the arm
 ```
 
-Adding a thirteenth mood means adding one `<g class="x x-yourmood">` with a
-pair of eyes, a pair of brows and a mouth, and one entry in the CSS list at
-the top of the file.
+Each mood also carries its own body movement — a bounce on `joy`, a jolt on
+`surprised`, a shake on `angry`, a shrink on `shy` — defined in `app.css`
+under `#chibiWrap.pop[data-m="…"]`. The face alone is easy to miss on a
+phone; the movement is what makes someone look.
+
+Adding a fifteenth mood means one `<g class="x x-yourmood">` with a pair of
+eyes, a pair of brows and a mouth, one entry in the CSS list at the top of
+the SVG, and one entry in `EXPRESSIONS` in `js/story.js`.
 
 ---
 

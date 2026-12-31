@@ -54,8 +54,12 @@ let busy = false;        // a scene change is in flight; ignore taps
 let closed = false;
 let canClose = 0;      // the closing card ignores taps until this time
 let full = '';
+let words = [];
 let shown = 0;
 let typer = 0;
+
+/** Base pace of the reveal, per word. */
+const WORD_MS = 88;
 
 const NO_CAMERA_LINE =
   'The camera is being shy \u2014 but you are the treasure all the same.';
@@ -127,6 +131,7 @@ function next() {
 function play(b) {
   if (b.kind === 'say') { setExp(b.exp); say(b.text, false); return; }
   if (b.kind === 'narrate') { say(b.text, true); return; }
+  if (b.kind === 'pose') { setPose(b.name); next(); return; }
   if (b.kind === 'wait') {
     busy = true;
     setTimeout(() => { busy = false; next(); }, b.ms);
@@ -143,29 +148,58 @@ function play(b) {
 function setExp(e) {
   if (!chibi || chibi.dataset.exp === e) return;
   chibi.dataset.exp = e;
+  // The body reacts too, not just the face: each mood has its own little
+  // movement, so a change of feeling is something you see from across the
+  // room rather than something you have to study the eyes for.
+  el.chibiWrap.dataset.m = e;
   el.chibiWrap.classList.remove('pop');
   void el.chibiWrap.offsetWidth;        // restart the animation
   el.chibiWrap.classList.add('pop');
 }
 
+/** 'wave' or 'flower'. Swaps the raised arm for an outstretched one. */
+function setPose(name) {
+  if (!chibi || chibi.dataset.pose === name) return;
+  chibi.dataset.pose = name;
+  el.chibiWrap.classList.remove('pop');
+  void el.chibiWrap.offsetWidth;
+  el.chibiWrap.classList.add('pop');
+  sound.chime();
+}
+
+/**
+ * The reveal: a word at a time, the way a handheld RPG does it, with a
+ * longer beat after punctuation so a line breathes where it was written
+ * to breathe. Tapping mid-reveal finishes the panel instead of advancing.
+ */
 function say(text, soft) {
   full = text;
+  words = text.match(/\S+\s*/g) || [];
   shown = 0;
   typing = true;
   el.line.classList.toggle('soft', !!soft);
   el.line.textContent = '';
   el.caret.classList.remove('on');
-  clearInterval(typer);
-  typer = setInterval(() => {
-    shown++;
-    el.line.textContent = full.slice(0, shown);
-    if (shown % 2 === 0) sound.blip();
-    if (shown >= full.length) finishLine();
-  }, 26);
+  clearTimeout(typer);
+  step();
+}
+
+function step() {
+  const w = words[shown] || '';
+  shown++;
+  el.line.textContent = words.slice(0, shown).join('');
+  sound.blip();
+  if (shown >= words.length) { finishLine(); return; }
+
+  let d = WORD_MS;
+  if (/[.!?]["'\u201d\u2019)]?\s*$/.test(w)) d = 330;
+  else if (/[,;:\u2014]["'\u201d\u2019)]?\s*$/.test(w)) d = 240;
+  if (/\n/.test(w)) d = Math.max(d, 300);
+  typer = setTimeout(step, d);
 }
 
 function finishLine() {
-  clearInterval(typer);
+  clearTimeout(typer);
   typing = false;
   el.line.textContent = full;
   el.caret.classList.add('on');

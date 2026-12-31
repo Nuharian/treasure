@@ -79,7 +79,7 @@ body::after {
   transition: transform .55s cubic-bezier(.22,1,.36,1), opacity .4s ease;
 }
 #chibiWrap {
-  width: min(78vw, 60vh);
+  width: min(84vw, 63vh);
   margin-bottom: 23vh;
   animation: bob 3.6s ease-in-out infinite;
   transform-origin: 50% 100%;
@@ -91,12 +91,99 @@ body::after {
   0%, 100% { transform: translateY(0)      scale(1);           }
   50%      { transform: translateY(-1.1%)  scale(1.012, .992); }
 }
-/* a small hop whenever the mood changes */
+/* A reaction whenever the mood changes. The face does most of the work,
+   but a body that moves with it is what makes someone actually look. */
 #chibiWrap.pop { animation: bob 3.6s ease-in-out infinite, hop .42s ease-out; }
 @keyframes hop {
   0%   { transform: translateY(0)    scale(1); }
   35%  { transform: translateY(-5%)  scale(.97, 1.05); }
   70%  { transform: translateY(.8%)  scale(1.04, .96); }
+  100% { transform: translateY(0)    scale(1); }
+}
+
+#chibiWrap.pop[data-m="joy"],
+#chibiWrap.pop[data-m="excited"] {
+  animation: bob 3.6s ease-in-out infinite, bounce .72s cubic-bezier(.3,1.5,.5,1);
+}
+@keyframes bounce {
+  0%   { transform: translateY(0)   scale(1); }
+  18%  { transform: translateY(-11%) scale(.95, 1.08); }
+  38%  { transform: translateY(1%)   scale(1.07, .94); }
+  58%  { transform: translateY(-6%)  scale(.97, 1.04); }
+  80%  { transform: translateY(.5%)  scale(1.03, .97); }
+  100% { transform: translateY(0)    scale(1); }
+}
+
+#chibiWrap.pop[data-m="surprised"] {
+  animation: bob 3.6s ease-in-out infinite, jolt .55s cubic-bezier(.2,1.7,.4,1);
+}
+@keyframes jolt {
+  0%   { transform: translateY(0)    scale(1); }
+  22%  { transform: translateY(-9%)  scale(1.11, 1.09); }
+  45%  { transform: translateY(-2%)  scale(1.02, 1.01) rotate(1.6deg); }
+  70%  { transform: translateY(0)    scale(1) rotate(-1deg); }
+  100% { transform: translateY(0)    scale(1) rotate(0); }
+}
+
+#chibiWrap.pop[data-m="angry"] {
+  animation: bob 3.6s ease-in-out infinite, shake .5s ease-in-out;
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0)     scale(1); }
+  15%      { transform: translateX(-3.5%) scale(1.04, .97); }
+  32%      { transform: translateX(3.5%)  scale(1.04, .97); }
+  50%      { transform: translateX(-2.5%) scale(1.03, .98); }
+  68%      { transform: translateX(2.5%)  scale(1.03, .98); }
+  85%      { transform: translateX(-1%)   scale(1); }
+}
+
+#chibiWrap.pop[data-m="cry"] {
+  animation: bob 3.6s ease-in-out infinite, tremble .8s ease-in-out;
+}
+@keyframes tremble {
+  0%, 100% { transform: translate(0, 0); }
+  12%  { transform: translate(-1.4%, 1%); }
+  28%  { transform: translate(1.4%, 1.6%); }
+  44%  { transform: translate(-1.2%, 1.2%); }
+  60%  { transform: translate(1.2%, 1.8%); }
+  78%  { transform: translate(-.7%, 1%); }
+}
+
+#chibiWrap.pop[data-m="sad"] {
+  animation: bob 3.6s ease-in-out infinite, sink .8s ease-out;
+}
+@keyframes sink {
+  0%   { transform: translateY(0)   scale(1); }
+  55%  { transform: translateY(2.6%) scale(1.02, .95); }
+  100% { transform: translateY(0)   scale(1); }
+}
+
+#chibiWrap.pop[data-m="shy"] {
+  animation: bob 3.6s ease-in-out infinite, shrink .7s ease-out;
+}
+@keyframes shrink {
+  0%   { transform: translate(0, 0)        scale(1); }
+  50%  { transform: translate(2.2%, 1.6%)  scale(.955) rotate(2deg); }
+  100% { transform: translate(0, 0)        scale(1) rotate(0); }
+}
+
+#chibiWrap.pop[data-m="love"] {
+  animation: bob 3.6s ease-in-out infinite, throb .9s ease-out;
+}
+@keyframes throb {
+  0%   { transform: scale(1); }
+  22%  { transform: scale(1.07); }
+  44%  { transform: scale(.985); }
+  66%  { transform: scale(1.035); }
+  100% { transform: scale(1); }
+}
+
+#chibiWrap.pop[data-m="proud"] {
+  animation: bob 3.6s ease-in-out infinite, puff .85s ease-out;
+}
+@keyframes puff {
+  0%   { transform: translateY(0)    scale(1); }
+  40%  { transform: translateY(-3.4%) scale(1.045, 1.03); }
   100% { transform: translateY(0)    scale(1); }
 }
 /* during the mirror he steps aside and shrinks into the corner */
