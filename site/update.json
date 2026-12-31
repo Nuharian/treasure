@@ -1,6 +1,6 @@
 {
-  "versionCode": 3,
-  "versionName": "1.1",
-  "notes": "Treasure 1.1 \u2014 the real story. Panels now break on a blank line, text reveals word by word with punctuation for pacing, the chibi reacts with his whole body, and he has a flower for you at the end.",
+  "versionCode": 4,
+  "versionName": "1.2",
+  "notes": "Treasure 1.2 \u2014 a bigger camera portal. The mirror is about a third larger and sits a little higher, so it is the thing you are looking at.",
   "apkUrl": "https://treasure-updates.vercel.app/treasure.apk"
 }

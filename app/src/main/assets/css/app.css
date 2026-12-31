@@ -187,12 +187,12 @@ body::after {
   100% { transform: translateY(0)    scale(1); }
 }
 /* during the mirror he steps aside and shrinks into the corner */
-body.mirror #stage { transform: translate(-31vw, 15vh) scale(.42); }
+body.mirror #stage { transform: translate(-33vw, 19vh) scale(.40); }
 
 /* the mirror --------------------------------------------------------- */
 #mirror {
   position: fixed;
-  left: 50%; top: 40%;
+  left: 50%; top: 37.5%;
   transform: translate(-50%, -50%) scale(.72);
   z-index: 3;
   opacity: 0;
@@ -204,8 +204,8 @@ body.mirror #mirror { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 
 .m-frame {
   position: relative;
-  width: min(74vw, 52vh);
-  height: min(74vw, 52vh);
+  width: min(86vw, 62vh);
+  height: min(86vw, 62vh);
   border-radius: 50%;
   overflow: hidden;
   background: #FFEAF3;
