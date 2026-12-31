@@ -1,0 +1,299 @@
+/* ---------------------------------------------------------------------
+   Treasure — a small visual novel.
+
+   Everything here is flat colour, gradients and transforms: no 3D, no
+   WebGL, no filters that force a phone to re-composite the whole screen
+   every frame. The only canvas is a handful of drifting petals.
+   --------------------------------------------------------------------- */
+
+@font-face {
+  font-family: 'Caveat';
+  src: url('../fonts/caveat.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  --pink:   #FF8FC0;
+  --pink-s: #FFC2D8;
+  --deep:   #B5316A;
+  --ink:    #4A2A38;
+  --gold:   #FFD95E;
+  --teal:   #22D3B2;
+  --card:   #FFFFFF;
+  --round:  ui-rounded, -apple-system, 'Segoe UI', Roboto, system-ui, sans-serif;
+  --hand:   'Caveat', cursive;
+  --pad-b:  env(safe-area-inset-bottom, 0px);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #FDEEF4;
+  color: var(--ink);
+  font-family: var(--round);
+  user-select: none;
+  -webkit-user-select: none;
+  overscroll-behavior: none;
+}
+
+/* the sky ------------------------------------------------------------ */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background:
+    radial-gradient(120% 70% at 50% 0%,   #FFE0EE 0%, #FFEFF6 42%, #F3F7FF 78%, #E9F3FF 100%),
+    linear-gradient(#FFF 0 0);
+  z-index: 0;
+}
+/* two soft bokeh blooms, very cheap, give the flat sky some depth */
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  background:
+    radial-gradient(38vw 38vw at 16% 22%, rgba(255,160,205,.40), transparent 70%),
+    radial-gradient(34vw 34vw at 86% 34%, rgba(160,225,255,.38), transparent 70%);
+  z-index: 0;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  from { transform: translate3d(0,0,0)     scale(1);    }
+  to   { transform: translate3d(0,-2.5%,0) scale(1.06); }
+}
+
+#sparkles { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+
+/* the chibi ---------------------------------------------------------- */
+#stage {
+  position: fixed;
+  left: 0; right: 0;
+  top: 0; bottom: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: transform .55s cubic-bezier(.22,1,.36,1), opacity .4s ease;
+}
+#chibiWrap {
+  width: min(78vw, 60vh);
+  margin-bottom: 23vh;
+  animation: bob 3.6s ease-in-out infinite;
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+#chibiWrap svg { width: 100%; height: auto; display: block;
+  filter: drop-shadow(0 10px 18px rgba(181,49,106,.18)); }
+@keyframes bob {
+  0%, 100% { transform: translateY(0)      scale(1);           }
+  50%      { transform: translateY(-1.1%)  scale(1.012, .992); }
+}
+/* a small hop whenever the mood changes */
+#chibiWrap.pop { animation: bob 3.6s ease-in-out infinite, hop .42s ease-out; }
+@keyframes hop {
+  0%   { transform: translateY(0)    scale(1); }
+  35%  { transform: translateY(-5%)  scale(.97, 1.05); }
+  70%  { transform: translateY(.8%)  scale(1.04, .96); }
+  100% { transform: translateY(0)    scale(1); }
+}
+/* during the mirror he steps aside and shrinks into the corner */
+body.mirror #stage { transform: translate(-31vw, 15vh) scale(.42); }
+
+/* the mirror --------------------------------------------------------- */
+#mirror {
+  position: fixed;
+  left: 50%; top: 40%;
+  transform: translate(-50%, -50%) scale(.72);
+  z-index: 3;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .5s ease, transform .7s cubic-bezier(.22,1,.36,1);
+  text-align: center;
+}
+body.mirror #mirror { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+.m-frame {
+  position: relative;
+  width: min(74vw, 52vh);
+  height: min(74vw, 52vh);
+  border-radius: 50%;
+  overflow: hidden;
+  background: #FFEAF3;
+  box-shadow:
+    0 0 0 7px #FFF,
+    0 0 0 13px var(--pink),
+    0 0 0 17px #FFF,
+    0 18px 40px rgba(181,49,106,.30);
+}
+#cam {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scaleX(-1);   /* a mirror, not a photograph */
+}
+.m-ring {
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 44px rgba(255,143,192,.55);
+  pointer-events: none;
+}
+.m-glow {
+  position: absolute; inset: -14%;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg,
+    rgba(255,217,94,0) 0deg,   rgba(255,217,94,.85) 24deg,
+    rgba(255,217,94,0) 60deg,  rgba(255,143,192,0) 170deg,
+    rgba(255,143,192,.85) 196deg, rgba(255,143,192,0) 232deg,
+    rgba(34,211,178,0) 300deg, rgba(34,211,178,.8) 330deg,
+    rgba(34,211,178,0) 360deg);
+  filter: blur(9px);
+  opacity: .9;
+  animation: spin 7s linear infinite;
+  z-index: -1;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.m-fallback:not(:empty) {
+  display: block;
+  max-width: 80vw;
+  margin: 20px auto 0;
+  padding: 10px 18px;
+  background: rgba(255,255,255,.92);
+  border: 2px solid var(--pink-s);
+  border-radius: 18px;
+  font-family: var(--hand);
+  font-size: 25px;
+  line-height: 1.25;
+  color: var(--deep);
+}
+.m-fallback:empty { display: none; }
+
+/* the dialogue box --------------------------------------------------- */
+#box {
+  position: fixed;
+  left: 14px; right: 14px;
+  bottom: calc(16px + var(--pad-b));
+  z-index: 5;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .35s ease, transform .35s cubic-bezier(.22,1,.36,1);
+  pointer-events: none;
+}
+body.talking #box { opacity: 1; transform: translateY(0); }
+
+.b-card {
+  position: relative;
+  min-height: 21vh;
+  padding: 26px 22px 30px;
+  background: var(--card);
+  border: 3px solid var(--pink-s);
+  border-radius: 26px;
+  box-shadow: 0 10px 26px rgba(181,49,106,.18);
+}
+.b-name {
+  position: absolute;
+  top: -17px; left: 22px;
+  padding: 5px 18px;
+  background: var(--pink);
+  color: #FFF;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: .04em;
+  border-radius: 999px;
+  box-shadow: 0 4px 10px rgba(181,49,106,.26);
+  display: none;
+}
+.b-name.on { display: inline-block; }
+
+#line {
+  margin: 0;
+  font-size: 23px;
+  line-height: 1.52;
+  font-weight: 500;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+#line.soft {          /* a narration line, not something he says */
+  font-family: var(--hand);
+  font-size: 30px;
+  text-align: center;
+  color: var(--deep);
+}
+
+.b-caret {
+  position: absolute;
+  right: 20px; bottom: 12px;
+  color: var(--pink);
+  font-size: 19px;
+  opacity: 0;
+  animation: nudge 1.1s ease-in-out infinite;
+}
+.b-caret.on { opacity: 1; }
+@keyframes nudge {
+  0%, 100% { transform: translateY(0);   }
+  50%      { transform: translateY(4px); }
+}
+
+/* the title and closing cards ---------------------------------------- */
+.card-screen {
+  position: fixed; inset: 0;
+  background: radial-gradient(78% 46% at 50% 42%,
+      rgba(255,250,252,.94) 0%, rgba(255,249,252,.80) 58%,
+      rgba(255,248,252,.46) 100%);
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .8s ease;
+}
+.card-screen.on { opacity: 1; }
+
+.t-wrap { text-align: center; padding: 0 26px; margin-bottom: 16vh; }
+.t-spark {
+  font-size: 40px;
+  color: var(--gold);
+  animation: twink 2.4s ease-in-out infinite;
+}
+@keyframes twink {
+  0%, 100% { transform: scale(1)    rotate(0deg);  opacity: .9; }
+  50%      { transform: scale(1.22) rotate(18deg); opacity: 1;  }
+}
+.t-wrap h1 {
+  margin: 10px 0 6px;
+  font-family: var(--hand);
+  font-size: 54px;
+  line-height: 1.15;
+  font-weight: 700;
+  color: var(--deep);
+}
+.t-wrap p {
+  margin: 0;
+  font-size: 19px;
+  letter-spacing: .22em;
+  text-transform: lowercase;
+  color: var(--pink);
+}
+.t-tap {
+  margin-top: 40px;
+  font-size: 15px;
+  letter-spacing: .3em;
+  color: var(--deep);
+  animation: breathe 2s ease-in-out infinite;
+}
+@keyframes breathe { 0%,100% { opacity: .45; } 50% { opacity: 1; } }
+
+/* the fade used between scenes --------------------------------------- */
+#veil {
+  position: fixed; inset: 0;
+  z-index: 9;
+  background: #FFF6FA;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .34s ease;
+}
+#veil.on { opacity: 1; }

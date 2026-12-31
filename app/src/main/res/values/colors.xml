@@ -1,0 +1,7 @@
+<resources>
+    <!-- The page's own palette, so the window matches the story while the
+         WebView is still warming up and nothing flashes white. -->
+    <color name="tr_bg">#FFFDEEF4</color>
+    <color name="tr_pink">#FFFF8FC0</color>
+    <color name="tr_deep">#FFB5316A</color>
+</resources>

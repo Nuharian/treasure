@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Treasure</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<canvas id="sparkles"></canvas>
+
+<!-- the opening card -->
+<section id="title" class="card-screen on">
+  <div class="t-wrap">
+    <div class="t-spark">&#10022;</div>
+    <h1 id="tTitle">A New Year Thing</h1>
+    <p id="tSub">for you</p>
+    <div class="t-tap">tap to begin</div>
+  </div>
+</section>
+
+<!-- the mirror -->
+<section id="mirror">
+  <div class="m-frame">
+    <video id="cam" playsinline autoplay muted></video>
+    <div class="m-ring"></div>
+    <div class="m-glow"></div>
+  </div>
+  <p id="mFallback" class="m-fallback"></p>
+</section>
+
+<!-- the chibi -->
+<section id="stage">
+  <div id="chibiWrap"></div>
+</section>
+
+<!-- the dialogue box -->
+<section id="box">
+  <div class="b-card">
+    <span id="namePlate" class="b-name"></span>
+    <p id="line"></p>
+    <span id="caret" class="b-caret">&#9662;</span>
+  </div>
+</section>
+
+<!-- the closing card -->
+<section id="closing" class="card-screen">
+  <div class="t-wrap">
+    <div class="t-spark">&#10084;</div>
+    <h1 id="cText"></h1>
+  </div>
+</section>
+
+<div id="veil"></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

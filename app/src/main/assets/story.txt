@@ -1,0 +1,91 @@
+# =====================================================================
+#  THE SCRIPT.  This whole file is yours to rewrite.
+#
+#  Lines starting with #  are notes and never appear in the app.
+#
+#  HOW A LINE WORKS
+#     happy: Oh, you're here!        <- a mood, then what he says
+#     And you came back.             <- no mood given: keeps the last one
+#     * the room goes very quiet     <- a * line is narration, not speech
+#
+#  MOODS YOU CAN USE
+#     neutral  happy  joy  sad  cry  surprised
+#     angry    shy    wink think sleepy proud
+#
+#  TAGS
+#     [name] Kai            the little pink name tag on the box
+#     [title] ...           the big opening card
+#     [subtitle] ...        the small line under it
+#     [wait] 1200           pause for that many milliseconds
+#     [mirror]              the camera opens — lines after it play over it
+#     [/mirror]             the camera closes again
+#     [close] ...           the last card, then the app closes itself
+#
+#  Keep each line to roughly two sentences so it fits the box nicely.
+# =====================================================================
+
+[name] Kai
+[title] Happy New Year
+[subtitle] there is something you should see
+
+happy: Oh — hey! You actually opened it.
+I was starting to think I'd be standing here all night.
+
+joy: Happy New Year!!
+I've been practising that one for a while, so let me have it.
+
+neutral: So. Another year, done.
+Three hundred and sixty-five days of you getting on with it.
+
+think: People make lists at this point, don't they.
+Things they'll fix. Things they'll finally be.
+
+sad: And somewhere in all of that list-making, there's this little voice
+that says you're still not quite enough yet.
+
+angry: I've got no patience for that voice. None.
+
+proud: Because I was here for all of it. The whole year.
+I saw the days you got up when it would have been easier not to.
+
+happy: The times you were kind when nobody was keeping score.
+The small, boring, unglamorous bravery of just continuing.
+
+shy: That's not nothing. That's actually the entire thing.
+
+neutral: You've been looking in the wrong place for something valuable.
+
+wink: Give me a second. I want to show you something.
+
+[wait] 700
+
+[mirror]
+
+surprised: There. That's it.
+
+* that is the treasure. right there.
+
+happy: Not a resolution. Not next year's better version of you.
+That one. The one looking back.
+
+joy: Look at them! Honestly, look.
+Somebody came all this way and is still standing.
+
+shy: ...I know. It's a lot. Take a second.
+
+[/mirror]
+
+happy: Okay, okay — I'll stop.
+
+proud: But you're not allowed to forget it now. I showed you.
+You've seen the evidence with your own eyes.
+
+neutral: Next year will do what next year does.
+Some of it will be good, some of it won't, same as always.
+
+wink: And you'll still be the best thing in the room. Every time.
+
+joy: So go on. Happy New Year!
+Be unbearably kind to yourself this year, as a favour to me.
+
+[close] you are the treasure

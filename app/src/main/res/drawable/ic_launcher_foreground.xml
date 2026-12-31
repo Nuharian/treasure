@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A gem, inside the 72dp safe circle of a 108dp adaptive icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:pathData="M36,38 L72,38 L80,52 L28,52 Z" android:fillColor="#FFFFFFFF"/>
+    <path android:pathData="M28,52 L80,52 L54,84 Z"          android:fillColor="#FFEFF8FF"/>
+    <path android:pathData="M36,38 L46,52 L28,52 Z"          android:fillColor="#FF9FF0DC"/>
+    <path android:pathData="M28,52 L46,52 L54,84 Z"          android:fillColor="#FF22D3B2"/>
+    <path android:pathData="M72,38 L62,52 L80,52 Z"          android:fillColor="#FFCFF8EE"/>
+    <path android:pathData="M46,52 L62,52 L54,84 Z"          android:fillColor="#FFFFFFFF"/>
+    <path android:pathData="M46,52 L54,38 L62,52 Z"          android:fillColor="#FFEAFBF6"/>
+    <path android:pathData="M83,27 l0,-9 M78.5,22.5 l9,0"
+        android:strokeColor="#FFFFF4B0" android:strokeWidth="3.4"
+        android:strokeLineCap="round"/>
+    <path android:pathData="M25,32 l0,-6 M22,29 l6,0"
+        android:strokeColor="#FFFFFFFF" android:strokeWidth="2.6"
+        android:strokeLineCap="round"/>
+</vector>

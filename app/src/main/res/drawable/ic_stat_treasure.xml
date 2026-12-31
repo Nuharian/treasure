@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notification icons must be a flat white silhouette; Android tints it. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24"
+    android:tint="#FFFFFFFF">
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M7.2,4 L16.8,4 L20,9 L12,20.5 L4,9 Z M8.6,6 L6.4,9 L10.1,9 Z
+                          M15.4,6 L17.6,9 L13.9,9 Z M12,6.1 L10.2,9 L13.8,9 Z"/>
+</vector>

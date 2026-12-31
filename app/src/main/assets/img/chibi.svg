@@ -1,0 +1,303 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 580" width="440" height="580" data-exp="neutral">
+<style>
+  .sk{fill:#F7D7BA}.skd{fill:#E9BE9D}
+  .hr{fill:#17171D}.hrh{fill:#30303C}
+  .bk{fill:#1C1C22}.bkd{fill:#101015}
+  .rd{fill:#D81E26}.rdd{fill:#A5151C}
+  .tl{fill:#22D3B2}.tld{fill:#15A98C}
+  .wt{fill:#F2F5F7}.gd{fill:#E8C13C}.gdd{fill:#BF9A20}
+  .mt{fill:#C9CDD4}.mtd{fill:#9AA0A8}
+  .ol{fill:none;stroke-linejoin:round;stroke-linecap:round}
+  .ln{fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .x{display:none}
+  svg[data-exp="neutral"]   .x-neutral,
+  svg[data-exp="happy"]     .x-happy,
+  svg[data-exp="joy"]       .x-joy,
+  svg[data-exp="sad"]       .x-sad,
+  svg[data-exp="cry"]       .x-cry,
+  svg[data-exp="surprised"] .x-surprised,
+  svg[data-exp="angry"]     .x-angry,
+  svg[data-exp="shy"]       .x-shy,
+  svg[data-exp="wink"]      .x-wink,
+  svg[data-exp="think"]     .x-think,
+  svg[data-exp="sleepy"]    .x-sleepy,
+  svg[data-exp="proud"]     .x-proud{display:block}
+</style>
+
+<defs>
+  <!-- ============ EYES (origin = eye centre) ============ -->
+  <g id="eyeOpen">
+    <ellipse rx="23" ry="27" fill="#fff"/>
+    <ellipse cy="2" rx="17" ry="21" class="tl"/>
+    <ellipse cy="-5" rx="17" ry="12" class="tld"/>
+    <ellipse cy="3" rx="9" ry="12" fill="#0A2A26"/>
+    <circle cx="-7" cy="-9" r="7.5" fill="#fff"/>
+    <circle cx="8" cy="11" r="4" fill="#fff" opacity=".9"/>
+    <path d="M-23 3 C -18 23, 18 23, 23 3" class="ln" stroke="#15151A" stroke-width="4"/>
+    <path d="M-25 -9 C -21 -29, 21 -29, 25 -9" class="ln" stroke="#15151A" stroke-width="8"/>
+  </g>
+  <g id="eyeWide">
+    <ellipse rx="24" ry="30" fill="#fff"/>
+    <ellipse cy="1" rx="12" ry="14" class="tl"/>
+    <ellipse cy="1" rx="6" ry="7" fill="#0A2A26"/>
+    <circle cx="-5" cy="-5" r="4" fill="#fff"/>
+    <ellipse rx="24" ry="30" class="ln" stroke="#15151A" stroke-width="5"/>
+  </g>
+  <g id="eyeHalf">
+    <path d="M-23 -2 C -17 20, 17 20, 23 -2 Z" fill="#fff"/>
+    <path d="M-15 -2 C -13 15, 13 15, 15 -2 Z" class="tl"/>
+    <path d="M-8 -2 C -7 12, 7 12, 8 -2 Z" fill="#0A2A26"/>
+    <path d="M-23 -2 C -17 20, 17 20, 23 -2" class="ln" stroke="#15151A" stroke-width="4"/>
+    <path d="M-25 -3 L 25 -3" class="ln" stroke="#15151A" stroke-width="8"/>
+  </g>
+  <g id="eyeSquint">
+    <path d="M-23 2 C -14 -13, 14 -13, 23 2 C 14 12, -14 12, -23 2 Z" fill="#fff"/>
+    <ellipse cy="0" rx="12" ry="11" class="tl"/>
+    <ellipse cy="0" rx="6" ry="7" fill="#0A2A26"/>
+    <path d="M-25 1 C -15 -17, 15 -17, 25 1" class="ln" stroke="#15151A" stroke-width="8"/>
+    <path d="M-21 4 C -13 13, 13 13, 21 4" class="ln" stroke="#15151A" stroke-width="4"/>
+  </g>
+  <g id="eyeArcUp"><path d="M-21 8 C -13 -15, 13 -15, 21 8" class="ln" stroke="#15151A" stroke-width="8"/></g>
+  <g id="eyeArcDown"><path d="M-21 -8 C -13 14, 13 14, 21 -8" class="ln" stroke="#15151A" stroke-width="8"/></g>
+  <g id="eyeSparkle">
+    <ellipse rx="24" ry="28" fill="#fff"/>
+    <ellipse cy="2" rx="18" ry="22" class="tl"/>
+    <ellipse cy="-5" rx="18" ry="13" class="tld"/>
+    <path d="M0 -20 L5 -5 L20 1 L5 7 L0 22 L-5 7 L-20 1 L-5 -5 Z" fill="#fff"/>
+    <circle cx="-9" cy="-11" r="5" fill="#fff"/>
+    <path d="M-25 -9 C -21 -29, 21 -29, 25 -9" class="ln" stroke="#15151A" stroke-width="8"/>
+  </g>
+  <g id="eyeGaze">
+    <ellipse rx="23" ry="27" fill="#fff"/>
+    <ellipse cx="9" cy="2" rx="16" ry="20" class="tl"/>
+    <ellipse cx="9" cy="-5" rx="16" ry="11" class="tld"/>
+    <ellipse cx="9" cy="3" rx="8" ry="11" fill="#0A2A26"/>
+    <circle cx="3" cy="-8" r="6.5" fill="#fff"/>
+    <path d="M-23 3 C -18 23, 18 23, 23 3" class="ln" stroke="#15151A" stroke-width="4"/>
+    <path d="M-25 -9 C -21 -29, 21 -29, 25 -9" class="ln" stroke="#15151A" stroke-width="8"/>
+  </g>
+
+  <!-- ============ BROWS (origin = brow centre) ============ -->
+  <g id="browCalm"><path d="M-21 2 C -11 -6, 11 -6, 21 1" class="ln" stroke="#15151A" stroke-width="7"/></g>
+  <g id="browUp"><path d="M-21 4 C -11 -9, 11 -9, 21 3" class="ln" stroke="#15151A" stroke-width="7"/></g>
+  <g id="browSad"><path d="M-21 7 C -9 0, 9 -4, 21 -7" class="ln" stroke="#15151A" stroke-width="7"/></g>
+  <g id="browAngry"><path d="M-21 -7 C -9 -3, 9 3, 21 9" class="ln" stroke="#15151A" stroke-width="7"/></g>
+
+  <!-- ============ TRIMMINGS ============ -->
+  <g id="blush">
+    <ellipse cx="150" cy="214" rx="21" ry="10" fill="#F2606C" opacity=".55"/>
+    <ellipse cx="292" cy="214" rx="21" ry="10" fill="#F2606C" opacity=".55"/>
+  </g>
+</defs>
+
+<!-- ground shadow -->
+<ellipse cx="222" cy="556" rx="96" ry="17" fill="#15151A" opacity=".16"/>
+
+<!-- ============================ SWORD (behind) ============================ -->
+<g>
+  <path d="M68 522 L170 378" class="ln" stroke="#15151A" stroke-width="25"/>
+  <path d="M68 522 L170 378" class="ln" stroke="#2A2A33" stroke-width="17"/>
+  <path d="M92 492 l13 9 M110 466 l13 9 M128 440 l13 9" class="ln" stroke="#15151A" stroke-width="5"/>
+  <path d="M60 534 l16 -23 12 8 -16 23 z" class="bk"/>
+  <path d="M60 534 l16 -23 12 8 -16 23 z" class="ol" stroke="#15151A" stroke-width="4"/>
+  <path d="M156 352 L198 382" class="ln" stroke="#15151A" stroke-width="20"/>
+  <path d="M158.3 338.3 L213.7 377.7 L400 101.6 L404 50 L356 70.4 Z" class="mt"/>
+  <path d="M186 358 L382 82" class="ln" stroke="#9AA0A8" stroke-width="10"/>
+  <path d="M158.3 338.3 L213.7 377.7 L400 101.6 L404 50 L356 70.4 Z" class="ol" stroke-width="5" stroke="#15151A"/>
+  <circle cx="356" cy="122" r="12" class="tl"/>
+  <circle cx="356" cy="122" r="12" class="ol" stroke="#15151A" stroke-width="4"/>
+  <circle cx="352" cy="117" r="4" fill="#CFFBF0"/>
+</g>
+
+<!-- ============================ BODY ============================ -->
+<!-- coat tail (long, left) -->
+<path d="M152 400 C 128 452, 118 504, 136 534 C 154 512, 166 468, 172 420 Z" class="bk"/>
+<path d="M152 400 C 128 452, 118 504, 136 534" class="ln" stroke="#22D3B2" stroke-width="6"/>
+<path d="M152 400 C 128 452, 118 504, 136 534 C 154 512, 166 468, 172 420 Z" class="ol" stroke-width="5" stroke="#15151A"/>
+
+<!-- legs -->
+<path d="M188 450 L188 512 L222 512 L222 450 Z" class="bk"/>
+<path d="M240 450 L240 512 L274 512 L274 450 Z" class="bk"/>
+<!-- boots -->
+<path d="M181 500 L229 500 L232 540 C 232 552, 222 558, 205 558 C 188 558, 178 552, 178 540 Z" class="rd"/>
+<path d="M233 500 L281 500 L284 540 C 284 552, 274 558, 257 558 C 240 558, 230 552, 230 540 Z" class="rd"/>
+<path d="M181 514 L230 514" class="ln" stroke="#F2F5F7" stroke-width="7"/>
+<path d="M233 514 L282 514" class="ln" stroke="#F2F5F7" stroke-width="7"/>
+<path d="M179 546 L231 546" class="ln" stroke="#1C1C22" stroke-width="8"/>
+<path d="M231 546 L283 546" class="ln" stroke="#1C1C22" stroke-width="8"/>
+<path d="M181 500 L229 500 L232 540 C 232 552, 222 558, 205 558 C 188 558, 178 552, 178 540 Z" class="ol" stroke-width="5" stroke="#15151A"/>
+<path d="M233 500 L281 500 L284 540 C 284 552, 274 558, 257 558 C 240 558, 230 552, 230 540 Z" class="ol" stroke-width="5" stroke="#15151A"/>
+
+<!-- coat skirt -->
+<path d="M150 396 L294 396 L302 472 L284 456 L266 478 L246 456 L228 478 L208 456 L190 476 L170 454 L154 470 Z" class="bk"/>
+<path d="M150 396 L294 396 L302 472 L284 456 L266 478 L246 456 L228 478 L208 456 L190 476 L170 454 L154 470 Z" class="ol" stroke-width="5" stroke="#15151A"/>
+
+<!-- torso -->
+<path d="M148 300 C 148 280, 180 268, 221 268 C 262 268, 294 280, 294 300 L 298 400 L 144 400 Z" class="bk"/>
+<!-- teal + white chest stripe -->
+<path d="M212 272 L212 452" class="ln" stroke="#F2F5F7" stroke-width="15"/>
+<path d="M212 272 L212 452" class="ln" stroke="#22D3B2" stroke-width="7"/>
+
+<!-- arms -->
+<path d="M154 306 C 136 346, 134 376, 136 398" class="ln" stroke="#15151A" stroke-width="37"/>
+<path d="M154 306 C 136 346, 134 376, 136 398" class="ln" stroke="#1C1C22" stroke-width="30"/>
+<path d="M136 392 L134 420" class="ln" stroke="#15151A" stroke-width="30"/>
+<path d="M136 392 L134 420" class="ln" stroke="#F7D7BA" stroke-width="23"/>
+<circle cx="133" cy="432" r="20" fill="#15151A"/>
+<circle cx="133" cy="432" r="16.5" class="sk"/>
+<path d="M123 428 C 129 424, 139 424, 144 429" class="ln" stroke="#E9BE9D" stroke-width="4"/>
+
+<path d="M288 304 C 316 292, 330 268, 334 246" class="ln" stroke="#15151A" stroke-width="37"/>
+<path d="M288 304 C 316 292, 330 268, 334 246" class="ln" stroke="#1C1C22" stroke-width="30"/>
+<path d="M334 252 L342 220" class="ln" stroke="#15151A" stroke-width="30"/>
+<path d="M334 252 L342 220" class="ln" stroke="#F7D7BA" stroke-width="23"/>
+<g>
+  <path d="M336 198 L330 172 M347 194 L345 166 M358 195 L362 168 M368 200 L376 180 M336 212 L320 206"
+        class="ln" stroke="#15151A" stroke-width="18"/>
+  <ellipse cx="351" cy="208" rx="23" ry="21" fill="#15151A"/>
+  <path d="M336 198 L330 172 M347 194 L345 166 M358 195 L362 168 M368 200 L376 180 M336 212 L320 206"
+        class="ln" stroke="#F7D7BA" stroke-width="11"/>
+  <ellipse cx="351" cy="208" rx="19" ry="17" class="sk"/>
+</g>
+
+<!-- sash -->
+<path d="M146 388 L296 388 L298 416 L144 416 Z" class="rd"/>
+<path d="M146 402 L297 402" class="ln" stroke="#22D3B2" stroke-width="7"/>
+<path d="M146 388 L296 388 L298 416 L144 416 Z" class="ol" stroke-width="5" stroke="#15151A"/>
+<circle cx="288" cy="420" r="14" class="gd"/>
+<circle cx="288" cy="420" r="14" class="ol" stroke="#15151A" stroke-width="4.5"/>
+<path d="M288 434 C 284 448, 292 456, 286 468" class="ln" stroke="#22D3B2" stroke-width="5"/>
+
+<path d="M148 300 C 148 280, 180 268, 221 268 C 262 268, 294 280, 294 300 L 298 400 L 144 400 Z" class="ol" stroke-width="5" stroke="#15151A"/>
+<path d="M210 334 L210 387 M210 417 L210 458" class="ln" stroke="#F2F5F7" stroke-width="16" stroke-linecap="butt"/>
+<path d="M210 334 L210 387 M210 417 L210 458" class="ln" stroke="#22D3B2" stroke-width="7" stroke-linecap="butt"/>
+
+<!-- red high collar (behind head) -->
+<path d="M152 300 C 140 236, 176 206, 221 206 C 266 206, 302 236, 290 300 Z" class="rdd"/>
+
+<!-- neck -->
+<path d="M202 238 L240 238 L240 280 L202 280 Z" class="skd"/>
+<path d="M166 306 C 164 254, 190 240, 221 240 C 252 240, 278 254, 276 306 Z" class="rd"/>
+<path d="M166 306 C 164 254, 190 240, 221 240 C 252 240, 278 254, 276 306 Z" class="ol" stroke-width="5" stroke="#15151A"/>
+
+<!-- red shoulder mantle -->
+<path d="M221 280 C 172 280, 136 298, 132 324
+         L 148 342 L 164 322 L 182 344 L 201 324 L 221 342
+         L 241 324 L 260 344 L 278 322 L 294 342 L 310 324
+         C 306 298, 270 280, 221 280 Z" class="rd"/>
+<path d="M221 280 C 172 280, 136 298, 132 324 L 148 342 L 164 322 L 182 344 L 201 324 L 221 342 L 241 324 L 260 344 L 278 322 L 294 342 L 310 324 C 306 298, 270 280, 221 280 Z" class="ol" stroke-width="5" stroke="#15151A"/>
+
+<!-- ============================ HEAD ============================ -->
+<!-- back hair -->
+<path d="M112 206 C 104 140, 118 92, 150 64 L 142 32 L 176 58 L 182 18 L 212 50
+         L 230 12 L 252 52 L 276 24 L 296 62 L 324 42 L 320 78
+         C 338 110, 340 160, 332 206 Z" class="hr"/>
+<!-- ears -->
+<ellipse cx="125" cy="188" rx="11" ry="16" class="sk"/>
+<ellipse cx="317" cy="188" rx="11" ry="16" class="sk"/>
+<ellipse cx="125" cy="188" rx="11" ry="16" class="ol" stroke="#15151A" stroke-width="4"/>
+<ellipse cx="317" cy="188" rx="11" ry="16" class="ol" stroke="#15151A" stroke-width="4"/>
+<!-- face -->
+<path d="M126 162 C 126 96, 162 62, 221 62 C 280 62, 316 96, 316 162
+         C 316 218, 279 260, 221 260 C 163 260, 126 218, 126 162 Z" class="sk"/>
+<path d="M126 162 C 126 96, 162 62, 221 62 C 280 62, 316 96, 316 162
+         C 316 218, 279 260, 221 260 C 163 260, 126 218, 126 162 Z" class="ol" stroke-width="5" stroke="#15151A"/>
+
+<!-- ============================ FACE: EXPRESSIONS ============================ -->
+<g class="x x-neutral">
+  <use href="#browCalm" transform="translate(180,138)"/><use href="#browCalm" transform="translate(262,138) scale(-1,1)"/>
+  <use href="#eyeOpen" transform="translate(180,182)"/><use href="#eyeOpen" transform="translate(262,182) scale(-1,1)"/>
+  <path d="M212 228 C 216 234, 226 234, 230 228" class="ln" stroke="#15151A" stroke-width="5"/>
+</g>
+<g class="x x-happy">
+  <use href="#browUp" transform="translate(180,134)"/><use href="#browUp" transform="translate(262,134) scale(-1,1)"/>
+  <use href="#eyeOpen" transform="translate(180,182)"/><use href="#eyeOpen" transform="translate(262,182) scale(-1,1)"/>
+  <path d="M200 224 C 208 240, 234 240, 242 224" class="ln" stroke="#15151A" stroke-width="5.5"/>
+  <use href="#blush"/>
+</g>
+<g class="x x-joy">
+  <use href="#browUp" transform="translate(180,130)"/><use href="#browUp" transform="translate(262,130) scale(-1,1)"/>
+  <use href="#eyeArcUp" transform="translate(180,182)"/><use href="#eyeArcUp" transform="translate(262,182) scale(-1,1)"/>
+  <path d="M194 218 C 200 248, 242 248, 248 218 Z" fill="#7A2B33"/>
+  <path d="M194 218 C 202 224, 240 224, 248 218 Z" class="wt"/>
+  <path d="M208 238 C 214 248, 228 248, 234 238 Z" fill="#EE7A88"/>
+  <path d="M194 218 C 200 248, 242 248, 248 218 Z" class="ol" stroke="#15151A" stroke-width="5"/>
+  <use href="#blush"/>
+</g>
+<g class="x x-sad">
+  <use href="#browSad" transform="translate(180,134)"/><use href="#browSad" transform="translate(262,134) scale(-1,1)"/>
+  <use href="#eyeOpen" transform="translate(180,184)"/><use href="#eyeOpen" transform="translate(262,184) scale(-1,1)"/>
+  <path d="M206 234 C 214 224, 228 224, 236 234" class="ln" stroke="#15151A" stroke-width="5.5"/>
+</g>
+<g class="x x-cry">
+  <use href="#browSad" transform="translate(180,134)"/><use href="#browSad" transform="translate(262,134) scale(-1,1)"/>
+  <use href="#eyeArcDown" transform="translate(180,180)"/><use href="#eyeArcDown" transform="translate(262,180) scale(-1,1)"/>
+  <path d="M168 192 C 160 214, 164 234, 174 240 C 184 234, 186 214, 180 192 Z" fill="#8FD8F2" opacity=".85"/>
+  <path d="M262 192 C 254 214, 258 234, 268 240 C 278 234, 280 214, 274 192 Z" fill="#8FD8F2" opacity=".85"/>
+  <path d="M206 228 C 212 220, 216 236, 221 228 C 226 220, 230 236, 236 228" class="ln" stroke="#15151A" stroke-width="5"/>
+  <use href="#blush"/>
+</g>
+<g class="x x-surprised">
+  <use href="#browUp" transform="translate(180,124)"/><use href="#browUp" transform="translate(262,124) scale(-1,1)"/>
+  <use href="#eyeWide" transform="translate(180,182)"/><use href="#eyeWide" transform="translate(262,182) scale(-1,1)"/>
+  <ellipse cx="221" cy="230" rx="11" ry="14" fill="#7A2B33"/>
+  <ellipse cx="221" cy="230" rx="11" ry="14" class="ol" stroke="#15151A" stroke-width="4.5"/>
+  <path d="M330 110 C 338 124, 344 132, 344 140 C 344 148, 338 153, 332 153 C 326 153, 320 148, 320 140 C 320 132, 324 124, 330 110 Z" fill="#8FD8F2"/>
+</g>
+<g class="x x-angry">
+  <use href="#browAngry" transform="translate(180,136)"/><use href="#browAngry" transform="translate(262,136) scale(-1,1)"/>
+  <use href="#eyeSquint" transform="translate(180,184)"/><use href="#eyeSquint" transform="translate(262,184) scale(-1,1)"/>
+  <path d="M204 226 L 238 226 L 232 240 L 210 240 Z" fill="#7A2B33"/>
+  <path d="M204 226 L 210 234 L 216 226 L 222 234 L 228 226 L 234 234 L 238 226" class="ln" stroke="#F2F5F7" stroke-width="4"/>
+  <path d="M204 226 L 238 226 L 232 240 L 210 240 Z" class="ol" stroke="#15151A" stroke-width="4.5"/>
+  <path d="M292 104 L306 118 M306 104 L292 118 M299 98 L299 124 M286 111 L312 111" class="ln" stroke="#E8333F" stroke-width="5"/>
+</g>
+<g class="x x-shy">
+  <use href="#browSad" transform="translate(180,134)"/><use href="#browSad" transform="translate(262,134) scale(-1,1)"/>
+  <use href="#eyeGaze" transform="translate(180,184)"/><use href="#eyeGaze" transform="translate(262,184)"/>
+  <path d="M206 228 C 212 221, 216 235, 221 228 C 226 221, 230 235, 236 228" class="ln" stroke="#15151A" stroke-width="5"/>
+  <ellipse cx="150" cy="214" rx="24" ry="12" fill="#F2606C" opacity=".75"/>
+  <ellipse cx="292" cy="214" rx="24" ry="12" fill="#F2606C" opacity=".75"/>
+</g>
+<g class="x x-wink">
+  <use href="#browUp" transform="translate(180,132)"/><use href="#browUp" transform="translate(262,132) scale(-1,1)"/>
+  <use href="#eyeOpen" transform="translate(180,182)"/><use href="#eyeArcUp" transform="translate(262,182) scale(-1,1)"/>
+  <path d="M202 224 C 210 240, 232 240, 240 222" class="ln" stroke="#15151A" stroke-width="5.5"/>
+  <use href="#blush"/>
+  <path d="M312 118 l0 -22 M301 107 l22 0 M304 100 l15 15 M319 100 l-15 15" class="ln" stroke="#FFD95E" stroke-width="5"/>
+</g>
+<g class="x x-think">
+  <use href="#browCalm" transform="translate(180,140)"/><use href="#browUp" transform="translate(262,130) scale(-1,1)"/>
+  <use href="#eyeGaze" transform="translate(180,184) scale(-1,1)"/><use href="#eyeGaze" transform="translate(262,184) scale(-1,1)"/>
+  <path d="M208 230 C 214 223, 218 235, 224 228" class="ln" stroke="#15151A" stroke-width="5"/>
+</g>
+<g class="x x-sleepy">
+  <use href="#browSad" transform="translate(180,138)"/><use href="#browSad" transform="translate(262,138) scale(-1,1)"/>
+  <use href="#eyeHalf" transform="translate(180,184)"/><use href="#eyeHalf" transform="translate(262,184) scale(-1,1)"/>
+  <ellipse cx="221" cy="230" rx="8" ry="10" fill="#7A2B33"/>
+  <ellipse cx="221" cy="230" rx="8" ry="10" class="ol" stroke="#15151A" stroke-width="4"/>
+  <text x="326" y="96" font-family="Georgia,serif" font-size="30" font-weight="700" fill="#15151A">z</text>
+  <text x="348" y="70" font-family="Georgia,serif" font-size="22" font-weight="700" fill="#15151A">z</text>
+</g>
+<g class="x x-proud">
+  <use href="#browCalm" transform="translate(180,136)"/><use href="#browCalm" transform="translate(262,136) scale(-1,1)"/>
+  <use href="#eyeHalf" transform="translate(180,184)"/><use href="#eyeHalf" transform="translate(262,184) scale(-1,1)"/>
+  <path d="M202 228 C 212 238, 230 236, 242 224" class="ln" stroke="#15151A" stroke-width="5.5"/>
+</g>
+
+<!-- ============================ GLASSES ============================ -->
+<g>
+  <circle cx="180" cy="182" r="33" fill="#EAF6FF" opacity=".16"/>
+  <circle cx="262" cy="182" r="33" fill="#EAF6FF" opacity=".16"/>
+  <circle cx="180" cy="182" r="33" class="ln" stroke="#23232B" stroke-width="5"/>
+  <circle cx="262" cy="182" r="33" class="ln" stroke="#23232B" stroke-width="5"/>
+  <path d="M213 178 L229 178" class="ln" stroke="#23232B" stroke-width="5"/>
+  <path d="M147 177 L130 172" class="ln" stroke="#23232B" stroke-width="5"/>
+  <path d="M295 177 L312 172" class="ln" stroke="#23232B" stroke-width="5"/>
+</g>
+
+<!-- ============================ FRINGE (over everything) ============================ -->
+<path d="M116 168 C 108 96, 152 54, 221 52 C 290 54, 334 96, 326 168
+         L 306 112 L 290 158 L 272 108 L 252 150 L 234 104 L 214 146
+         L 196 106 L 176 152 L 158 110 L 138 156 L 124 114 Z" class="hr"/>
+</svg>
